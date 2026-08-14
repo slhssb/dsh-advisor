@@ -11,14 +11,14 @@ dsh 本身没有内置 advisor；本插件基于标准的 `agent/pre-step` water
 ## 安装
 
 ```sh
-dsh plugin add dsh-advisor
+dsh plugin add @slhssb/dsh-advisor
 ```
 
 或加入 profile 的 `package.json`：
 
 ```json
-"dependencies": { "dsh-advisor": "^0.1.0" },
-"dsh": { "profile": { "bundles": ["dsh-advisor"] } }
+"dependencies": { "@slhssb/dsh-advisor": "^0.1.0" },
+"dsh": { "profile": { "bundles": ["@slhssb/dsh-advisor"] } }
 ```
 
 然后在 profile 目录执行 `npm install`（或 `pnpm install`）并重启 dsh。

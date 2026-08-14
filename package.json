@@ -1,5 +1,5 @@
 {
-  "name": "dsh-advisor",
+  "name": "@slhssb/dsh-advisor",
   "version": "0.1.0",
   "description": "Independent-model advisory review for DeepSeek Harness: after each tool step, a reviewer model audits the agent's operations and injects concerns/guidance into the next step.",
   "type": "module",
@@ -18,6 +18,10 @@
     "README.zh-CN.md"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/slhssb/dsh-advisor.git"
+  },
   "keywords": [
     "dsh",
     "deepseek-harness",

@@ -19,14 +19,14 @@ dsh has no built-in advisor; this plugin implements one on the standard
 ## Install
 
 ```sh
-dsh plugin add dsh-advisor
+dsh plugin add @slhssb/dsh-advisor
 ```
 
 or add to the profile's `package.json`:
 
 ```json
-"dependencies": { "dsh-advisor": "^0.1.0" },
-"dsh": { "profile": { "bundles": ["dsh-advisor"] } }
+"dependencies": { "@slhssb/dsh-advisor": "^0.1.0" },
+"dsh": { "profile": { "bundles": ["@slhssb/dsh-advisor"] } }
 ```
 
 Then `npm install` (or `pnpm install`) in the profile directory and restart dsh.

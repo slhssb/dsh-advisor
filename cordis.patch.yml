@@ -7,7 +7,7 @@
 
 - insert:
     - id: advisor
-      name: 'dsh-advisor'
+      name: '@slhssb/dsh-advisor'
       config:
         provider: deepseek-official
         model: deepseek-v4-flash
