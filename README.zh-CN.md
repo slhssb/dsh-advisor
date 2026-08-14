@@ -30,7 +30,7 @@ dsh plugin add @slhssb/dsh-advisor
 
 默认目标为 DeepSeek 官方 API（`deepseek-official` provider）与廉价的 `deepseek-v4-flash` 模型。API key **不由本插件管理**：`deepseek-official` adapter 按请求从 `DEEPSEEK_API_KEY` 环境变量或凭据存储解析。
 
-在 profile 的 `cordis.patch.yml` 中覆盖（后写覆盖先写）：
+默认值无需覆盖——即 DeepSeek 官方 API（`deepseek-official`/`deepseek-v4-flash`）。要换审查 provider，在 profile 的 `cordis.patch.yml` 中覆盖（后写覆盖先写）。以下示例把审查路由到第三方中转：API key 由该 provider 的 adapter 解析（此处按 `settings.yaml` 的 `apiKeyEnv` 取 `TOKENRHYTHM_API_KEY` 环境变量）——本文件从不存放 key：
 
 ```yaml
 - id: advisor

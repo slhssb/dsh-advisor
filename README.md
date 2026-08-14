@@ -41,7 +41,13 @@ the cheap `deepseek-v4-flash` model. The API key is **not** handled by this
 plugin: the `deepseek-official` adapter resolves it per request from the
 `DEEPSEEK_API_KEY` environment variable or the credentials store.
 
-Override in the profile's `cordis.patch.yml` (last write per row wins):
+The defaults need no override — they already target the DeepSeek official
+API (`deepseek-official`/`deepseek-v4-flash`). To point the reviewer
+elsewhere, override in the profile's `cordis.patch.yml` (last write per row
+wins). This example routes the reviewer through a third-party relay: the API
+key is resolved by that provider's adapter (here the `TOKENRHYTHM_API_KEY`
+environment variable, per its `apiKeyEnv` in `settings.yaml`) — this file
+never holds keys:
 
 ```yaml
 - id: advisor
