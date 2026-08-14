@@ -1,0 +1,17 @@
+# The dsh-advisor bundle patch: one host-plane plugin row. The user's profile
+# cordis.patch.yml may restate this row by id (`advisor`) with overrides; the
+# last write per row wins. Defaults target the DeepSeek official API with a
+# cheap model; the API key is resolved per request from the DEEPSEEK_API_KEY
+# environment variable (or the credentials store) by the deepseek-official
+# adapter — this plugin never reads or stores a key.
+
+- insert:
+    - id: advisor
+      name: 'dsh-advisor'
+      config:
+        provider: deepseek-official
+        model: deepseek-v4-flash
+        maxTokens: 512
+        maxHistoryMessages: 40
+        interval: 1
+        timeoutMs: 30000
