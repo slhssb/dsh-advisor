@@ -1,5 +1,7 @@
 # dsh-advisor
 
+**English** | [中文](README.zh-CN.md)
+
 Independent-model advisory review for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
 
 After each tool step, a separate reviewer model audits the agent's most recent
