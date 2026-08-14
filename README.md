@@ -2,6 +2,9 @@
 
 **English** | [中文](README.zh-CN.md)
 
+[![npm](https://img.shields.io/npm/v/@slhssb/dsh-advisor)](https://www.npmjs.com/package/@slhssb/dsh-advisor)
+[![license](https://img.shields.io/npm/l/@slhssb/dsh-advisor)](LICENSE)
+
 Independent-model advisory review for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
 
 After each tool step, a separate reviewer model audits the agent's most recent
@@ -98,8 +101,11 @@ node test/smoke.mjs   # hand-built fakes; no network
 
 ## Publish
 
+Published on npm as `@slhssb/dsh-advisor`; the repository carries the GitHub
+`dsh-plugin` topic for discovery. Bump `version` in `package.json`, publish,
+then tag the release:
+
 ```sh
 npm publish --access public
+git tag v0.1.0 && git push --tags
 ```
-
-Add the GitHub `dsh-plugin` topic to the repository for discovery.

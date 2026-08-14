@@ -2,6 +2,9 @@
 
 [English](README.md) | **中文**
 
+[![npm](https://img.shields.io/npm/v/@slhssb/dsh-advisor)](https://www.npmjs.com/package/@slhssb/dsh-advisor)
+[![license](https://img.shields.io/npm/l/@slhssb/dsh-advisor)](LICENSE)
+
 为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 提供独立模型 advisory 审查。
 
 每个工具执行步之后，由独立的审查模型审计 agent 最近的操作。发现真实问题时（破坏性/不可逆操作、契约/模式违规、偏离用户明确要求、正确性 bug），向下一轮模型调用注入一条简短的 `[advisor]` 指导消息，让 agent 自我纠正。操作健全时什么都不注入，审查只消耗一次（廉价的）审查调用。
@@ -73,8 +76,9 @@ node test/smoke.mjs   # 手写 fake，无网络
 
 ## 发布
 
+已发布到 npm：`@slhssb/dsh-advisor`；仓库带 GitHub `dsh-plugin` topic 便于发现。发新版：改 `package.json` 的 `version` → 发布 → 打 tag：
+
 ```sh
 npm publish --access public
+git tag v0.1.0 && git push --tags
 ```
-
-为仓库加上 GitHub `dsh-plugin` topic 以便被发现。
