@@ -69,7 +69,7 @@ npx tsc -p tsconfig.json
 node test/smoke.mjs   # 手写 fake，无网络
 ```
 
-`lib/` 与 `node_modules/` 在 gitignore 中；发布只包含 `lib`。
+`lib/` 已提交进 git（git 安装的消费者无需构建即可使用）；gitignore 只排除 `node_modules/`、`test/smoke.mjs`、`package-lock.json`。npm 发布经 `files` 白名单打 `lib`。
 
 ## 发布
 

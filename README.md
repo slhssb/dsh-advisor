@@ -92,7 +92,9 @@ npx tsc -p tsconfig.json
 node test/smoke.mjs   # hand-built fakes; no network
 ```
 
-`lib/` and `node_modules/` are gitignored; publish only `lib`.
+`lib/` is committed so git-installed consumers work without a build step;
+`node_modules/`, `test/smoke.mjs`, and `package-lock.json` are gitignored.
+`npm pack` ships `lib` via the `files` whitelist.
 
 ## Publish
 
