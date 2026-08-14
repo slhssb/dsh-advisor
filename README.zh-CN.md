@@ -54,6 +54,34 @@ dsh plugin add @slhssb/dsh-advisor
 
 行上加 `disabled: true` 可整体关闭；留空 `provider`/`model` 则回退到当前请求路由（`agent/session` 请求头，再退 agent options）。
 
+## 规则（确定性检查）
+
+除 LLM 审查外，`rules` 提供零成本、确定性的检查：用正则匹配最近一次工具调用（工具名 + 参数 JSON）。规则不会失败、不消耗 token；`warn` 规则向下一步注入 `[advisor] Rule check:` 消息，`block` 规则直接拒绝该步（显式开启，默认 `warn`）。
+
+```yaml
+- id: advisor
+  config:
+    provider: deepseek-official
+    rules:
+      - id: no-recursive-delete
+        pattern: 'Remove-Item|rm\s+(-rf|-r\s*-f)|del\s+/[sq]'
+        message: '检测到破坏性删除命令，请确认目标路径与用户授权。'
+        action: warn            # 或 block
+        tools: ['pwsh', 'bash'] # 可选：只对这些工具名生效
+        enabled: true           # 可选，默认 true
+```
+
+| 键 | 默认 | 含义 |
+| --- | --- | --- |
+| `id` | — | 规则标识（触发时记录日志）。 |
+| `pattern` | — | 大小写不敏感的 JS 正则，匹配 `工具名 + 参数`。 |
+| `message` | — | 注入文本 `[advisor] Rule check: …`。 |
+| `action` | `warn` | `warn` 注入提示；`block` 拒绝该步。 |
+| `tools` | 全部 | 可选：规则生效的工具名子串列表。 |
+| `enabled` | `true` | 禁用但不删除规则。 |
+
+非法规则（缺字段、坏正则）会被跳过并记录警告；错误配置的规则永远不会阻塞 agent。多条 `warn` 命中合并为一条消息。`block` 在 LLM 审查之前触发——被阻断的步不跑审查。
+
 ## 工作原理
 
 1. 每次模型调用前触发 `agent/pre-step`（waterfall）。

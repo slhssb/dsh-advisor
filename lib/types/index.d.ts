@@ -1,6 +1,7 @@
 import { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';
 import { type AdvisorReviewConfig } from './review.js';
+import { type AdvisorRule } from './rules.js';
 export declare const name = "advisor";
 export declare const inject: string[];
 export declare const Config: z<Schemastery.ObjectS<{
@@ -10,6 +11,7 @@ export declare const Config: z<Schemastery.ObjectS<{
     maxHistoryMessages: z<number, number>;
     interval: z<number, number>;
     timeoutMs: z<number, number>;
+    rules: z<any[], any[]>;
 }>, Schemastery.ObjectT<{
     provider: z<string, string>;
     model: z<string, string>;
@@ -17,10 +19,12 @@ export declare const Config: z<Schemastery.ObjectS<{
     maxHistoryMessages: z<number, number>;
     interval: z<number, number>;
     timeoutMs: z<number, number>;
+    rules: z<any[], any[]>;
 }>>;
 /** Validated advisor configuration (the output shape of {@link Config}). */
 export interface AdvisorConfig extends AdvisorReviewConfig {
     interval: number;
+    rules: AdvisorRule[];
 }
 /**
  * Independent-model advisory review for DeepSeek Harness. On the

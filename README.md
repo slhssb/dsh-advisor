@@ -73,6 +73,41 @@ Disable entirely with `disabled: true` on the row, or set an empty
 `provider`/`model` to fall back to the current request route (`agent/session`
 request header, then agent options).
 
+## Rules (deterministic checks)
+
+Beyond the LLM review, `rules` give you zero-cost, deterministic checks that
+match the latest tool call (tool name + raw arguments JSON) against regular
+expressions. They never fail and never cost a token; a `warn` rule injects a
+`[advisor] Rule check:` message into the next step, a `block` rule rejects
+the step outright (opt-in — default is `warn`).
+
+```yaml
+- id: advisor
+  config:
+    provider: deepseek-official
+    rules:
+      - id: no-recursive-delete
+        pattern: 'Remove-Item|rm\s+(-rf|-r\s*-f)|del\s+/[sq]'
+        message: '检测到破坏性删除命令，请确认目标路径与用户授权。'
+        action: warn            # or block
+        tools: ['pwsh', 'bash'] # optional: only run for these tool names
+        enabled: true           # optional, default true
+```
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `id` | — | Stable rule id (logged when the rule fires). |
+| `pattern` | — | Case-insensitive JS regex matched against `toolName + arguments`. |
+| `message` | — | Text injected as `[advisor] Rule check: …`. |
+| `action` | `warn` | `warn` injects guidance; `block` rejects the step. |
+| `tools` | all | Optional tool-name substrings the rule applies to. |
+| `enabled` | `true` | Disable without removing the rule. |
+
+Invalid rules (missing fields, bad regex) are skipped with a warning; the
+agent flow is never blocked by a misconfigured rule. Multiple `warn` hits are
+merged into one message. `block` fires before the LLM review — the review is
+not run for a blocked step.
+
 ## How it works
 
 1. `agent/pre-step` (waterfall) fires before every model call.

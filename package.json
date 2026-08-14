@@ -1,6 +1,6 @@
 {
   "name": "@slhssb/dsh-advisor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Independent-model advisory review for DeepSeek Harness: after each tool step, a reviewer model audits the agent's operations and injects concerns/guidance into the next step.",
   "type": "module",
   "main": "lib/index.js",
